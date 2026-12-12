@@ -1,0 +1,7 @@
+RewriteEngine On
+RewriteBase /Szakacskonyv0/
+
+# Ha nem létező fájlra vagy mappára hivatkoznak, küldje az index.php-nak
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php?url=$1 [QSA,L]
